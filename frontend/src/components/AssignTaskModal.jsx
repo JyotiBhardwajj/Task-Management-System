@@ -38,7 +38,8 @@ export default function AssignTaskModal({ task, onClose }) {
   }, []);
 
   const submit = async () => {
-    if (!userId || userId === task.assignedTo?._id) return;
+    const isAssigned = task.assignedTo?.some((u) => (u._id || u) === userId);
+    if (!userId || isAssigned) return;
 
     setLoading(true);
     setError(null);
@@ -95,10 +96,10 @@ export default function AssignTaskModal({ task, onClose }) {
             <option
               key={u._id}
               value={u._id}
-              disabled={u._id === task.assignedTo?._id}
+              disabled={task.assignedTo?.some((curr) => (curr._id || curr) === u._id)}
             >
               {u.name}
-              {u._id === task.assignedTo?._id ? " (current)" : ""}
+              {task.assignedTo?.some((curr) => (curr._id || curr) === u._id) ? " (current)" : ""}
             </option>
           ))}
         </select>
