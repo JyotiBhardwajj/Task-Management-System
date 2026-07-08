@@ -179,6 +179,7 @@ export const getMyTasks = asyncHandler(async (req, res) => {
   const [tasks, total] = await Promise.all([
     Task.find(filter)
       .populate("createdBy", "name email profilePicture")
+      .populate("assignedTo", "name email profilePicture")
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limit),
